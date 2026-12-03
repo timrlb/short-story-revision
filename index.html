@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="theme-color" content="#f5f9f8" />
+<title>The Grand Prize – On the Move</title>
+<meta name="apple-mobile-web-app-title" content="Grand Prize" />
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="icon-180.png" />
+<link rel="icon" type="image/png" href="icon-192.png" />
+<style>
+:root{color-scheme:dark;--bg:#091529;--panel:#101f37;--panel2:#152944;--line:#29415d;--cream:#f4f5f0;--muted:#a4b5c6;--teal:#42dfc5;--gold:#ffd681;--red:#ff8e93;--f:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{font-family:var(--f);background:var(--bg);color:var(--cream);-webkit-font-smoothing:antialiased;overflow:hidden}button,input{font:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}button:disabled{opacity:.4;cursor:not-allowed}
+.app{height:100vh;height:100dvh;display:flex;flex-direction:column;max-width:1750px;margin:auto;padding:clamp(10px,1.8vh,21px) clamp(13px,2.0vw,29px) max(env(safe-area-inset-bottom),9px);gap:clamp(10px,1.4vh,15px)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:57px}.wordmark{display:flex;align-items:baseline;gap:13px;min-width:0}.wordmark h1{font-size:clamp(25px,3.15vw,43px);letter-spacing:-.065em;line-height:1;margin:0;font-weight:850;white-space:nowrap}.wordmark h1 span{color:var(--gold)}.strap{font-size:clamp(10px,1vw,13px);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:650;white-space:nowrap}.top-actions{display:flex;gap:7px;flex-shrink:0}.iconbtn{border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--cream);padding:9px 13px;min-height:38px;font-weight:670;font-size:12px}.iconbtn:hover{border-color:var(--teal)}
+.scorebar{display:flex;gap:8px;min-height:80px;max-height:112px}.team{flex:1;min-width:0;border:1px solid var(--line);border-radius:14px;background:var(--panel);display:flex;justify-content:space-between;align-items:center;padding:10px 13px;gap:8px}.team-name{border:0;background:transparent;color:var(--muted);text-align:left;max-width:100%;font-size:clamp(12px,1.25vw,17px);font-weight:750;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:4px 0}.team-name:hover{color:var(--teal)}.team-score{font-size:clamp(28px,3.5vw,48px);font-weight:850;color:var(--cream);font-variant-numeric:tabular-nums;letter-spacing:-.05em}.teamtools{display:flex;flex-direction:column;gap:6px}.stepper{background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:7px;width:28px;height:25px;font-size:17px;line-height:1}.stepper:hover{color:white}.addteam{min-width:76px;max-width:105px;flex:.3;border:1px dashed var(--line);border-radius:13px;background:transparent;color:var(--muted);font-weight:700}.addteam:hover{border-color:var(--teal);color:var(--teal)}
+.board{flex:1;min-height:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:clamp(62px,12%,102px) repeat(5,minmax(0,1fr));gap:clamp(6px,1vw,11px)}.category{display:flex;align-items:center;justify-content:center;text-align:center;background:#162d48;border:1px solid #2b4865;border-radius:11px;padding:8px 10px;color:#e7f5f3;line-height:1.18;font-weight:830;font-size:clamp(12px,1.55vw,21px);letter-spacing:-.023em;overflow:hidden}.tile{background:#132742;border:1px solid #315072;color:var(--gold);border-radius:12px;font-size:clamp(27px,4.4vw,62px);font-weight:850;letter-spacing:-.055em;font-variant-numeric:tabular-nums;box-shadow:inset 0 0 0 1px rgba(255,255,255,.015);transition:background .13s ease,transform .1s ease}.tile:active{transform:scale(.97)}.tile:hover{background:#1c3b5d}.tile.used{background:#0b1a2d;color:#536c87;border:1px solid #233a52}.tile.used:hover{background:#132337}.tile .check{font-size:clamp(23px,2.5vw,36px)}
+.footer{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:clamp(11px,1.15vw,14px);gap:10px}.footer strong{color:var(--teal)}.footer-actions{display:flex;gap:8px}
+.overlay{position:fixed;inset:0;background:rgba(3,9,20,.89);display:none;z-index:10;align-items:center;justify-content:center;padding:clamp(10px,2vw,26px)}.overlay.active{display:flex}.dialog{position:relative;display:flex;flex-direction:column;background:#10213a;border:1px solid #3a5878;border-radius:22px;width:min(100%,1320px);max-height:calc(100dvh - 25px);padding:clamp(18px,3.2vw,40px);gap:clamp(12px,2vh,22px);box-shadow:0 27px 110px rgba(0,0,0,.55);overflow:auto;-webkit-overflow-scrolling:touch}.dialoghead{display:flex;align-items:center;gap:14px;justify-content:space-between}.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:clamp(10px,1.1vw,14px);font-weight:850;color:var(--teal)}.valuebadge{font-size:clamp(16px,1.9vw,25px);color:var(--gold);font-weight:850;letter-spacing:-.025em}.close{background:transparent;border:1px solid var(--line);border-radius:11px;color:var(--muted);font-weight:800;font-size:20px;width:44px;height:42px;flex-shrink:0}.close:hover{color:white}.qtext{font-size:clamp(24px,3.05vw,44px);line-height:1.24;letter-spacing:-.035em;font-weight:750;margin:0;max-width:1150px}.joker{background:#302b20;border:1px solid #bc9451;color:var(--gold);padding:10px 15px;border-radius:10px;font-size:clamp(14px,1.45vw,20px);font-weight:800}.answer{padding:clamp(14px,2vw,22px);background:#0b2a35;border:1px solid #286f72;border-radius:14px;display:none;line-height:1.48;white-space:pre-line;font-size:clamp(18px,1.75vw,27px)}.answer.show{display:block}.answer small{display:block;color:var(--teal);font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:850;margin-bottom:10px}.btnrow{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.btn{border:1px solid var(--line);background:#1a3550;color:var(--cream);border-radius:11px;padding:11px 16px;font-size:clamp(13px,1.25vw,17px);font-weight:750;min-height:43px}.btn:hover{border-color:var(--teal)}.btn.primary{border-color:#d9b766;background:var(--gold);color:#13233a}.btn.primary:hover{background:#ffe2a4}.btn.good{background:#105346;border-color:#27836d;color:#dbfff1}.btn.bad{background:#352a33;border-color:#805360;color:#ffd0d1}.award{display:flex;flex-wrap:wrap;gap:9px;border-top:1px solid var(--line);padding-top:13px}.award .btn{flex:1;min-width:145px}.timer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.countdown{font-variant-numeric:tabular-nums;font-size:clamp(22px,2.4vw,33px);font-weight:800;color:var(--gold);min-width:64px}.countdown.ended{color:var(--red)}.subtle{color:var(--muted);font-size:13px}.statusline{min-height:20px;color:var(--muted);font-size:13px}
+.keylist{display:grid;grid-template-columns:1fr;gap:13px}.keycard{padding:13px 14px;border:1px solid var(--line);background:#10263f;border-radius:10px}.keycard h4{margin:0 0 8px;color:var(--gold);font-size:14px}.keycard p{margin:0 0 7px;font-size:14px;line-height:1.4}.keycard .keyanswer{color:#c3dfd5;font-size:13px}.teacher-title{font-size:clamp(26px,3vw,40px);margin:0}.hintpill{background:#1b3b40;border-radius:8px;padding:8px 11px;color:#c2e7d7;font-size:12px}.display-none{display:none!important}#printable{display:none}
+@media(max-width:930px){.strap{display:none}.top{min-height:46px}.team{padding:7px 9px}.scorebar{min-height:70px}.category{font-size:clamp(11px,1.75vw,16px);padding:5px}.board{grid-template-rows:clamp(60px,12%,95px) repeat(5,minmax(0,1fr))}}
+@media(max-width:640px){.app{padding:8px;gap:7px}.top-actions .textlong{display:none}.wordmark h1{font-size:25px}.iconbtn{padding:5px 9px}.scorebar{min-height:65px}.team{padding:5px}.team-score{font-size:24px}.teamtools{display:none}.addteam{min-width:41px;max-width:52px}.category{font-size:10px;line-height:1.15;padding:3px;word-break:normal}.board{gap:4px;grid-template-rows:64px repeat(5,minmax(0,1fr))}.tile{font-size:clamp(19px,4vw,28px);border-radius:7px}.footer{font-size:10px}.dialog{border-radius:13px}.qtext{font-size:clamp(23px,5vw,31px)}}
+@media(max-height:570px){.scorebar{min-height:50px;max-height:57px}.team-score{font-size:25px}.teamtools{display:none}.top{min-height:36px}.board{grid-template-rows:60px repeat(5,minmax(0,1fr))}.app{gap:6px}.category{font-size:13px}.footer{font-size:10px}}
+@media print{html,body{background:white!important;color:black!important;overflow:visible!important;height:auto!important}.app,.overlay{display:none!important}#printable{display:block!important;font-family:Arial,sans-serif;font-size:10.3pt;line-height:1.34;padding:1cm}.print-entry{page-break-inside:avoid;margin:0 0 12px}.print-entry b{font-size:10pt}.print-section{page-break-before:always}.print-section:first-of-type{page-break-before:auto}h2{margin:18px 0 12px}p{margin:4px 0}}
+
+/* Bright, projector-friendly edition: centered branding and scoreboards. */
+:root{color-scheme:light;--bg:#f6faf9;--panel:#ffffff;--panel2:#edf4f3;--line:#d4e2e0;--cream:#1f3740;--muted:#647985;--teal:#187982;--gold:#b66b35;--red:#b44755}
+body{background:radial-gradient(ellipse at 50% 0%,#fff 0%,#f5faf9 53%,#f0f6f4 100%);color:var(--cream)}
+button:focus-visible,input:focus-visible{outline-color:var(--teal)}
+.app{max-width:1700px;padding:clamp(10px,1.6vh,18px) clamp(14px,2vw,28px) max(env(safe-area-inset-bottom),10px);gap:clamp(9px,1.3vh,14px)}
+.top{min-height:76px;justify-content:center;text-align:center}
+.wordmark{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px}
+.wordmark h1{color:#225e67;font-size:clamp(28px,3.25vw,48px);font-weight:850;letter-spacing:.055em;line-height:1.05;white-space:nowrap}
+.strap{display:block!important;letter-spacing:.26em;color:#739095;font-size:clamp(11px,1.08vw,15px);font-weight:750;line-height:1.1;white-space:nowrap}
+.scorebar{justify-content:center;align-items:stretch;gap:14px;min-height:83px;max-height:104px;flex:none}
+.team{position:relative;flex:0 1 300px;min-width:0;max-width:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:rgba(255,255,255,.95);border:1px solid #d5e5e2;border-radius:16px;padding:10px 44px;box-shadow:0 2px 12px rgba(30,82,80,.045)}
+.team-name{color:#526a72;white-space:nowrap;text-align:center;font-size:clamp(13px,1.25vw,18px);padding:0 4px;font-weight:720}
+.team-name:hover{color:#146f78}
+.team-score{font-size:clamp(28px,3.0vw,42px);line-height:1.05;color:#245c65;font-weight:850}
+.teamtools{position:absolute;right:10px;top:50%;transform:translateY(-50%);gap:5px}
+.stepper{background:#f3f8f7;border-color:#d6e5e3;color:#637c81;width:25px;height:24px}
+.stepper:hover{color:#146d76;background:#e6f2f0}
+.board{gap:clamp(6px,1vw,12px);grid-template-rows:clamp(62px,12%,94px) repeat(5,minmax(0,1fr))}
+.category{background:#dceeea;color:#245c64;border:1px solid #c7e2de;border-radius:12px;font-size:clamp(13px,1.49vw,20px);font-weight:800;letter-spacing:-.03em;line-height:1.19;padding:10px 8px}
+.tile{background:#fff;color:#157681;border:1px solid #d4e5e3;box-shadow:0 2px 10px rgba(25,76,74,.042);font-weight:820;border-radius:12px}
+.tile:hover{background:#edf7f5;border-color:#8fcac6}
+.tile.used{background:#ebf1f0;border:1px solid #e2eae8;color:#abbab8;box-shadow:none}
+.tile.used:hover{background:#e5efec}
+.footer{min-height:44px;justify-content:space-between;align-items:center;color:#798f94;font-size:clamp(11px,1.06vw,14px)}
+.footer strong{color:#187982}
+.footer-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.iconbtn{border:1px solid #cfdedb;border-radius:10px;background:#fff;color:#365e66;padding:8px 12px;min-height:38px;font-size:12px;font-weight:730;box-shadow:0 1px 5px rgba(30,76,75,.04)}
+.iconbtn:hover{border-color:#7bbab6;background:#edf7f5;color:#146e74}
+.addteam{min-width:auto;max-width:none;flex:unset;border:1px solid #cfdedb;border-radius:10px;background:#fff;color:#365e66;font-weight:730}
+.overlay{background:rgba(25,52,60,.57);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.dialog{background:#fff;border:1px solid #d8e8e4;box-shadow:0 23px 100px rgba(18,45,55,.24);border-radius:20px;color:#253c46}
+.eyebrow{color:#137981}
+.valuebadge{color:#b5743d}
+.close{border:1px solid #d2e1de;color:#728488;background:#f8fbfa}
+.close:hover{color:#145e66;background:#edf6f4}
+.qtext{color:#233e48}
+.joker{background:#fff5e7;border:1px solid #eac991;color:#95601f}
+.answer{background:#eaf7f4;border-color:#b9ddd6;color:#26494a}
+.answer small{color:#19787c}
+.btn{background:#f1f7f5;border:1px solid #cfe1dd;color:#355f65}
+.btn:hover{border-color:#8cc5bc;background:#e6f3ef}
+.btn.primary{border-color:#1a7980;background:#187982;color:#fff}
+.btn.primary:hover{background:#126b72}
+.btn.good{background:#dff3e9;border-color:#b8dece;color:#1c6b51}
+.btn.bad{background:#fcf1f0;border-color:#f0d4d1;color:#a44c50}
+.countdown{color:#b6723b}
+.countdown.ended{color:#bd4859}
+.award{border-top-color:#e1ebe8}
+.statusline,.subtle{color:#6b8085}
+.keycard{background:#f8fbfa;border-color:#dae8e4}
+.keycard h4{color:#97612f}
+.keycard .keyanswer{color:#285860}
+.hintpill{background:#edf7f4;color:#486e6c}
+@media(max-width:930px){.top{min-height:60px}.wordmark h1{font-size:clamp(25px,3.7vw,37px)}.strap{font-size:11px}.scorebar{min-height:68px;max-height:83px}.team{flex:0 1 240px;padding:6px 32px}.team-score{font-size:31px}.category{font-size:clamp(11px,1.7vw,16px)}.board{grid-template-rows:clamp(60px,12%,80px) repeat(5,minmax(0,1fr))}}
+@media(max-width:640px){.app{padding:8px;gap:6px}.top{min-height:53px}.wordmark{gap:5px}.wordmark h1{font-size:clamp(19px,5vw,27px)}.strap{font-size:9px;letter-spacing:.19em}.scorebar{min-height:58px;max-height:66px;gap:6px}.team{padding:4px 5px;flex:1}.team-name{font-size:11px}.team-score{font-size:25px}.teamtools{display:none}.board{gap:4px;grid-template-rows:57px repeat(5,minmax(0,1fr))}.category{font-size:10px;padding:4px 2px}.tile{font-size:clamp(19px,4.6vw,32px);border-radius:7px}.footer{min-height:38px}.footer-actions{gap:3px}.iconbtn{padding:6px 7px;min-height:32px;font-size:11px}.footer .textlong{display:none}.dialog{border-radius:13px}.qtext{font-size:clamp(23px,5vw,31px)}}
+@media(max-height:570px){.top{min-height:44px}.wordmark h1{font-size:27px}.strap{font-size:9px}.scorebar{min-height:53px;max-height:58px}.team{padding:4px}.team-score{font-size:25px}.team-name{font-size:11px}.teamtools{display:none}.board{grid-template-rows:52px repeat(5,minmax(0,1fr))}.app{gap:5px}.category{font-size:13px}.footer{min-height:31px}}
+
+
+/* Version 3: uncluttered centered scoreboard and manually adjustable scoring. */
+.team{padding:9px 23px;}
+.team-name{border-radius:5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;}
+.team-score{border:0;background:transparent;padding:0 12px;margin:0;color:#245c65;cursor:pointer;line-height:1.08;font-size:clamp(29px,3vw,43px);font-weight:850;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.team-score:hover{color:#126a73}
+.top{flex:none;min-height:69px}
+.wordmark{gap:6px}
+.wordmark h1{letter-spacing:.035em}
+.strap{letter-spacing:.24em}
+.dialog{gap:clamp(11px,1.8vh,19px)}
+.award{align-items:stretch}
+.award .btn{flex:1 1 150px;min-width:130px}
+.btn.split{background:#edf3ff;border-color:#b6c9e9;color:#365f93}
+.btn.split:hover{background:#e2edff}
+.custom-award{background:#f6faf9;border:1px solid #d6e7e3;border-radius:13px;padding:15px;display:flex;flex-direction:column;gap:11px}
+.custom-award h3{font-size:17px;margin:0;font-weight:750;color:#245d66}
+.custom-award p{font-size:13px;color:#647985;margin:0;line-height:1.4}
+.custom-award-grid{display:flex;flex-wrap:wrap;gap:13px}
+.custom-field{display:flex;flex-direction:column;gap:5px;flex:1 1 150px;color:#526f73;font-size:13px;font-weight:650}
+.custom-field input,.score-edit-row input{width:100%;border:1px solid #bdd6d2;border-radius:9px;background:#fff;color:#204951;font-size:18px;font-weight:750;padding:9px 11px;outline-offset:2px}
+.custom-field input:focus,.score-edit-row input:focus{outline:2px solid #4aa7a7}
+.score-dialog{width:min(100%,730px)}
+.score-help{font-size:14px;line-height:1.5;color:#647985;margin:0}
+.score-edit-list{display:flex;flex-direction:column;gap:11px}
+.score-edit-row{display:flex;align-items:center;justify-content:space-between;gap:14px;border:1px solid #d8e7e4;background:#f8fbfa;border-radius:12px;padding:12px 15px;font-weight:750}
+.score-edit-row input{max-width:150px;text-align:center}
+@media(max-width:930px){.team{padding:7px 17px}.team-score{font-size:31px}}
+@media(max-width:640px){.team{padding:5px 6px}.team-score{font-size:25px}.award .btn{min-width:112px}.footer-actions{gap:4px}}
+@media(max-height:570px){.top{min-height:43px}.team-score{font-size:25px}.dialog{gap:10px}}
+
+
+/* Version 4 — short, bright scoring feedback. No question timer. */
+.celebration-overlay{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:rgba(35,65,73,.62);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);padding:18px;cursor:pointer}
+.celebration-overlay.visible{display:flex;animation:celebration-in .18s ease-out both}
+.celebration-panel{position:relative;z-index:2;width:min(610px,94vw);padding:clamp(25px,4vw,46px) clamp(22px,4vw,42px);border:1px solid #cde5df;border-radius:25px;background:linear-gradient(145deg,#fff 0%,#f1fcf8 100%);box-shadow:0 35px 110px rgba(14,45,51,.26);text-align:center;animation:celebration-pop .52s cubic-bezier(.19,1.3,.45,1) both}
+.celebration-symbol{width:64px;height:64px;display:grid;place-items:center;margin:0 auto 14px;border-radius:50%;background:#e1f3eb;color:#188274;font-size:35px;box-shadow:0 4px 18px rgba(32,134,116,.14)}
+.celebration-overlay.is-joker .celebration-symbol{background:#fff0d2;color:#c07b18}
+.celebration-kicker{font-size:12px;letter-spacing:.23em;color:#648383;font-weight:800;margin-bottom:6px}
+.celebration-heading{margin:0 0 24px;color:#195e66;font-size:clamp(27px,3.8vw,46px);letter-spacing:.03em;line-height:1.08}
+.celebration-overlay.is-joker .celebration-heading{color:#ae711c}
+.celebration-teams{display:flex;align-items:stretch;justify-content:center;flex-wrap:wrap;gap:11px}
+.celebration-team{background:#f2faf7;border:1px solid #d0e7df;border-radius:14px;padding:13px 21px;flex:1 1 160px;max-width:270px;min-width:130px}
+.celebration-team-name{color:#456d72;font-size:clamp(13px,1.7vw,18px);font-weight:750;overflow-wrap:anywhere}
+.celebration-team-gain{color:#18816f;font-size:clamp(29px,4.5vw,53px);font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.035em;line-height:1.2}
+.celebration-team-gain.negative{color:#b85955}
+.celebration-team-total{font-size:12px;color:#738d8c;margin-top:4px}
+.celebration-tip{font-size:12px;color:#8aa2a0;margin:24px 0 0}
+.celebration-confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.confetti-piece{position:absolute;left:50%;top:50%;width:10px;height:14px;border-radius:2px;background:var(--piece-color);opacity:0;animation:piece-flight 1.55s cubic-bezier(.13,.58,.28,1) both;animation-delay:var(--delay)}
+@keyframes celebration-pop{0%{opacity:0;transform:translateY(22px) scale(.87)}65%{opacity:1;transform:translateY(-3px) scale(1.035)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes celebration-in{from{opacity:0}to{opacity:1}}
+@keyframes piece-flight{0%{opacity:0;transform:translate(0,0) rotate(0) scale(.65)}15%{opacity:1}84%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rotation)) scale(.78)}}
+@media(prefers-reduced-motion:reduce){.celebration-overlay.visible,.celebration-panel{animation:none}.confetti-piece{display:none}}
+@media(max-height:570px){.celebration-panel{padding:18px 22px}.celebration-symbol{height:42px;width:42px;font-size:26px;margin-bottom:7px}.celebration-heading{margin-bottom:12px;font-size:28px}.celebration-team{padding:9px 13px}.celebration-team-gain{font-size:33px}.celebration-tip{margin-top:12px}}
+
+</style>
+</head>
+<body>
+<main class="app" aria-label="Grand Prize quiz game">
+  <header class="top"><div class="wordmark"><h1>THE GRAND PRIZE</h1><div class="strap">ON THE MOVE</div></div></header>
+  <section class="scorebar" id="scorebar" aria-label="Team scores"></section>
+  <section class="board" id="board" aria-label="Quiz game board"></section>
+  <footer class="footer"><span id="gameStat">0 / 30 questions played</span><div class="footer-actions"><div id="teamAddSlot"></div><button class="iconbtn" id="scoresBtn" title="Edit team scores">✎ <span class="textlong">Edit scores</span></button><button class="iconbtn" id="teacherBtn" title="Teacher key and print">☷ <span class="textlong">Teacher key</span></button><button class="iconbtn" id="fullBtn" title="Fullscreen">⛶ <span class="textlong">Fullscreen</span></button><button class="iconbtn" id="resetBtn" title="Reset the game">↻ <span class="textlong">Reset</span></button></div></footer>
+</main>
+<section class="overlay" id="quizOverlay" aria-modal="true" role="dialog" aria-labelledby="questionText"><div class="dialog">
+  <div class="dialoghead"><div><div class="eyebrow" id="questionCategory"></div><div class="valuebadge" id="questionValue"></div></div><button class="close" id="closeQuestion" aria-label="Back to board">×</button></div>
+  <div id="jokerNotice" class="joker display-none">✦ SURPRISE JOKER! &nbsp; DOUBLE POINTS</div>
+  <h2 class="qtext" id="questionText"></h2>
+  <div class="answer" id="answerBox" aria-live="polite"><small>Model answer</small><div id="answerText"></div></div>
+  <div class="btnrow"><button class="btn primary" id="revealBtn">Reveal answer</button><button class="btn" id="backBtn">Back to board</button></div>
+  <div class="award" id="awardBar" aria-label="Award points"></div>
+  <div class="custom-award display-none" id="customAward" aria-label="Custom points allocation"></div>
+  <div class="statusline" id="previousAward"></div>
+</div></section>
+<section class="overlay" id="scoresOverlay" aria-modal="true" role="dialog" aria-label="Edit team scores"><div class="dialog score-dialog">
+  <div class="dialoghead"><div><div class="eyebrow">Score correction</div><h2 class="teacher-title">Edit team scores</h2></div><button class="close" id="closeScores" aria-label="Close scores">×</button></div>
+  <p class="score-help">Set the exact total for each team. For a split answer or partial credit on a particular question, use <strong>Custom points</strong> in that question instead.</p>
+  <div id="scoreEditList" class="score-edit-list"></div>
+  <div class="btnrow"><button id="saveScores" class="btn primary">Save scores</button><button id="cancelScores" class="btn">Cancel</button></div>
+</div></section>
+<section class="overlay" id="teacherOverlay" aria-modal="true" role="dialog" aria-label="Teacher key"><div class="dialog">
+  <div class="dialoghead"><div><div class="eyebrow">Teacher's overview</div><h2 class="teacher-title">All questions & answers</h2></div><button class="close" id="closeTeacher" aria-label="Close answer key">×</button></div>
+  <div class="hintpill">The teacher key is visible on the projector if the screen is mirrored. Use it before or after playing, not during a question.</div>
+  <div class="btnrow"><button class="btn primary" id="printBtn">Print / Save as PDF</button><span class="subtle">Five hidden jokers. Their positions are randomly assigned at each reset and shown in this key.</span></div>
+  <div class="keylist" id="keylist"></div>
+</div></section>
+<section class="celebration-overlay" id="celebrationOverlay" aria-live="polite" aria-label="Points awarded" role="status">
+  <div class="celebration-confetti" id="celebrationConfetti" aria-hidden="true"></div>
+  <div class="celebration-panel" id="celebrationPanel">
+    <div class="celebration-symbol" id="celebrationSymbol" aria-hidden="true">★</div>
+    <div class="celebration-kicker" id="celebrationKicker">NICE WORK!</div>
+    <h2 class="celebration-heading" id="celebrationHeading">POINTS AWARDED</h2>
+    <div class="celebration-teams" id="celebrationTeams"></div>
+    <p class="celebration-tip">Tap to continue</p>
+  </div>
+</section>
+<div id="printable" aria-hidden="true"></div>
+<script>
+'use strict';
+const categories=["Who Am I?", "What Happened?", "Words & Voices", "Where in the World?", "Read Between the Lines", "Alien Territory"];
+const questions=[{"id":"0-0","cat":0,"level":20,"q":"I leave Nigeria after winning a U.S. visa lottery and later work as a waitress in Connecticut. Who am I?","a":"Akunna, the protagonist of Chimamanda Ngozi Adichie’s “The Thing Around Your Neck”."},{"id":"0-1","cat":0,"level":40,"q":"I am a 103-year-old landlady fascinated by the Moon landing. I repeatedly insist that my tenant share my enthusiasm. Who am I?","a":"Mrs Croft in Jhumpa Lahiri’s “The Third and Final Continent”."},{"id":"0-2","cat":0,"level":60,"q":"Identify the former Eritrean soldier whose asylum application is examined by a British official. What must the official decide about his case?","a":"Salim in Neel Mukherjee’s “The Soldier’s Tale”. The Home Office caseworker has to assess the credibility of his asylum claim and whether he qualifies for protection in Britain."},{"id":"0-3","cat":0,"level":80,"q":"Which two young characters illustrate the contrast between feeling American and legally being American? Identify them and explain the contrast.","a":"The unnamed U.S.-born girl in Sefi Atta’s “Green” is an American citizen, while her Nigerian parents await green cards. Shadow García in Luis Alberto Urrea’s “The Southside Raza Image Federation Corps of Discovery” feels American but lacks U.S. citizenship and lawful immigration status."},{"id":"0-4","cat":0,"level":100,"q":"Which three protagonists illustrate, respectively, a largely successful, a disillusioning and a legally obstructed version of the American Dream?","a":"Successful: the unnamed narrator of “The Third and Final Continent”, who establishes a stable family life in the USA. Disillusioning: Akunna in “The Thing Around Your Neck”, who encounters isolation, prejudice and exploitation. Legally obstructed: Shadow García in “The Southside Raza Image Federation Corps of Discovery”, whose immigration status threatens the life he knows."},{"id":"1-0","cat":1,"level":20,"q":"What small but urgent problem causes the narrator to meet Laylor in “Loose Change”?","a":"She lacks coins to buy a tampon from a vending machine at the National Portrait Gallery. Laylor gives her the change."},{"id":"1-1","cat":1,"level":40,"q":"What does Fatou do when the youngest child of the Derawal family starts choking?","a":"She saves the child from choking on a marble. Despite this, the family later dismisses her."},{"id":"1-2","cat":1,"level":60,"q":"How does Akunna’s supposed uncle betray her expectations, and how does she respond? Name the incident and its immediate consequence.","a":"The man she calls her uncle, who was expected to provide safety and support in Maine, makes sexual advances towards her. Akunna leaves his home and eventually finds work in Connecticut."},{"id":"1-3","cat":1,"level":80,"q":"In which two stories does a vulnerable migrant woman help someone better off without receiving comparable kindness or protection in return? Explain both situations.","a":"“Loose Change”: Laylor gives the narrator coins, but the narrator eventually walks away rather than helping her. “The Embassy of Cambodia”: Fatou saves one of the Derawals’ children from choking, but the family continues exploiting her and ultimately dismisses her."},{"id":"1-4","cat":1,"level":100,"q":"Name three stories in which reaching the destination country does not bring the hoped-for safety or opportunities. Identify one decisive setback in each.","a":"Possible answer: “The Thing Around Your Neck” — Akunna’s supposed uncle tries to exploit her sexually. “The Soldier’s Tale” — Salim faces immigration detention and uncertainty over his asylum claim. “The Embassy of Cambodia” — Fatou’s employers withhold her passport and wages and eventually dismiss her. Other text-supported combinations may receive credit."},{"id":"2-0","cat":2,"level":20,"q":"Who repeatedly exclaims “Splendid!” about the Moon landing, and in which story?","a":"Mrs Croft in “The Third and Final Continent”."},{"id":"2-1","cat":2,"level":40,"q":"Who says “Red sells.”, and to whom is this advice addressed?","a":"Mike Baxter, the estate agent in “Exterior Paint”, says this to Alfonse Maynard about the colour of his front door."},{"id":"2-2","cat":2,"level":60,"q":"Who says “Louie and Clark, homes.”, and what adventure does he have in mind?","a":"Shadow García in “The Southside Raza Image Federation Corps of Discovery”. He wants to explore in a canoe with Junior, inspired by Lewis and Clark."},{"id":"2-3","cat":2,"level":80,"q":"In which two works do the words “Go back home!” and “Use weapon.” become part of a hostile reaction to outsiders? Explain the common underlying problem.","a":"“Go back home!” is shouted by racist protesters in “Exterior Paint”. “Use weapon” is an alarming interpretation of the heptapods’ message in “Arrival”. Both show outsiders being construed as threats, though one involves racism and the other a dangerous linguistic misunderstanding."},{"id":"2-4","cat":2,"level":100,"q":"In “Arrival”, Louise describes language as the foundation of civilisation, whereas Ian argues that science is its cornerstone. Which short story shows how interpreting another person’s account can determine whether that person receives protection?","a":"“The Soldier’s Tale”. The Home Office caseworker interprets and evaluates Salim’s account, and the official assessment of his asylum claim may determine whether he is granted protection. In both works, interpretation and communication have serious consequences."},{"id":"3-0","cat":3,"level":20,"q":"In which British city is “The Embassy of Cambodia” set?","a":"London (specifically the district of Willesden)."},{"id":"3-1","cat":3,"level":40,"q":"Which famous London art institution is the main setting of “Loose Change”?","a":"The National Portrait Gallery."},{"id":"3-2","cat":3,"level":60,"q":"Which three continents does the narrator of “The Third and Final Continent” live on? Why is the third continent also his “final” one?","a":"Asia (India), Europe (the United Kingdom) and North America (the United States). The USA becomes his lasting home, where he establishes his married life, family and career."},{"id":"3-3","cat":3,"level":80,"q":"Name three stories set primarily in Britain that challenge the idea of Britain as a welcoming destination. Identify a different barrier shown by each.","a":"Any three: “Exterior Paint” — racism and hostility towards an interracial couple; “Loose Change” — indifference to refugees; “The Embassy of Cambodia” — exploitation and inequality; “The Soldier’s Tale” — asylum detention and institutional barriers."},{"id":"3-4","cat":3,"level":100,"q":"Which four short stories take place primarily in the USA? Explain how each represents a different relationship between legal status and belonging.","a":"“Green”: an American-born girl whose Nigerian parents await permanent residency. “The Third and Final Continent”: an Indian migrant who builds a lasting home in the USA. “The Thing Around Your Neck”: a Nigerian visa-lottery winner who experiences social alienation. “The Southside Raza Image Federation Corps of Discovery”: a Mexican-born young man who feels American but lacks legal status."},{"id":"4-0","cat":4,"level":20,"q":"In Sefi Atta’s “Green”, what does the colour in the title refer to in the context of immigration?","a":"A green card: the U.S. permanent-residence document that the narrator’s Nigerian parents are seeking. The colour green also has other associations in the story."},{"id":"4-1","cat":4,"level":40,"q":"The badminton shuttlecock is repeatedly hit back and forth behind the embassy wall. What might this suggest about Fatou’s situation?","a":"One defensible reading: the shuttlecock suggests powerlessness and being pushed around by others. The wall also evokes social separation and hidden suffering. Reasoned alternatives are acceptable."},{"id":"4-2","cat":4,"level":60,"q":"What unusual narrative perspective is used in “The Thing Around Your Neck”, and how does it influence the reader?","a":"The story uses second-person narration (“you”), which places the reader unusually close to Akunna’s experiences, increasing immediacy and identification while conveying alienation."},{"id":"4-3","cat":4,"level":80,"q":"How do the titles “The Thing Around Your Neck” and “Loose Change” convey more than their literal meanings? Explain what each reveals about the experience of a migrant or refugee.","a":"“The Thing Around Your Neck” evokes Akunna’s almost physical feeling of suffocation through loneliness and alienation. In “Loose Change”, the coins are trivial to the comfortable narrator but important to Laylor’s survival; the title highlights the unequal value of money and the contrast between Laylor’s generosity and the narrator’s reluctance to help."},{"id":"4-4","cat":4,"level":100,"q":"Which three stories present migrants through the restricted perspectives of (a) a child, (b) a prejudiced observer and (c) a government official? What do these perspectives have in common?","a":"(a) “Green”: the nine-year-old narrator. (b) “Loose Change”: the first-person narrator observing Laylor. (c) “The Soldier’s Tale”: the Home Office caseworker reconstructing Salim’s experience. Each perspective limits or filters what the reader knows and invites reflection on how migrants are perceived and judged."},{"id":"5-0","cat":5,"level":20,"q":"What is Dr Louise Banks’s profession?","a":"She is a linguist and university professor."},{"id":"5-1","cat":5,"level":40,"q":"How many extraterrestrial spacecraft appear at different locations around Earth?","a":"Twelve."},{"id":"5-2","cat":5,"level":60,"q":"Which brief heptapod message is perceived as a possible threat, and why is that interpretation misleading?","a":"The message is interpreted as “Offer weapon” or “Use weapon”. The word translated as “weapon” is ambiguous and may mean “tool” or “gift”. The heptapods offer their language, which changes humans’ perception of time."},{"id":"5-3","cat":5,"level":80,"q":"How do “Arrival” and “The Embassy of Cambodia” both conceal crucial information despite showing apparently ordinary events? Give one example from each.","a":"In “Arrival”, scenes of Louise’s daughter initially appear to be memories but are glimpses of her future. In “The Embassy of Cambodia”, the shuttlecock is visible above the wall while the players and the game remain hidden. Both encourage us to question what can be inferred from partial evidence."},{"id":"5-4","cat":5,"level":100,"q":"“Arrival” suggests that learning another being’s language can overcome barriers. Which two short stories show that speaking a shared language does not guarantee empathy or understanding? Explain.","a":"“The Thing Around Your Neck”: Akunna and her American boyfriend can converse in English but social privilege and stereotypes still create cultural distance. “Loose Change”: the narrator and Laylor communicate, yet prejudice, unequal circumstances and unwillingness to help prevent real solidarity. The central barriers are not merely linguistic."}];
+const points=[20,40,60,80,100];
+const storeKey='grand-prize-on-the-move-v2';
+const byId=id=>document.getElementById(id);
+// Five hidden jokers per game, at most two in any point row or category column.
+// Their locations are persisted with the current game, never re-rolled on ordinary reload.
+function randomJokers(){
+ const ids=questions.map(q=>q.id);
+ for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}
+ const rowCount=[0,0,0,0,0],colCount=[0,0,0,0,0,0],chosen=[];
+ for(const id of ids){
+  const [c,r]=id.split('-').map(Number);
+  if(rowCount[r]>=2||colCount[c]>=2)continue;
+  chosen.push(id);rowCount[r]++;colCount[c]++;
+  if(chosen.length===5)return chosen;
+ }
+ // A matching of five always exists for a 6x5 board; this is a defensive fallback.
+ return randomJokers();
+}
+function validJokers(arr){
+ if(!Array.isArray(arr)||arr.length!==5||new Set(arr).size!==5)return false;
+ const rows=[0,0,0,0,0],cols=[0,0,0,0,0,0];
+ for(const id of arr){if(!questions.some(q=>q.id===id))return false;
+ const [c,r]=id.split('-').map(Number);if(++rows[r]>2||++cols[c]>2)return false}
+ return true;
+}
+let state={teams:[{name:'Team 1',adjust:0},{name:'Team 2',adjust:0}],played:{},jokers:randomJokers()};
+try {const x=JSON.parse(localStorage.getItem(storeKey)||'null');if(x&&Array.isArray(x.teams)&&x.played&&typeof x.played==='object')state=x;}catch(e){}
+if(!state.teams.length)state.teams=[{name:'Team 1',adjust:0},{name:'Team 2',adjust:0}];
+if(!validJokers(state.jokers))state.jokers=randomJokers();
+function isJoker(id){return state.jokers.includes(id)}
+function save(){try{localStorage.setItem(storeKey,JSON.stringify(state));}catch(e){}}
+function escapeText(x){return String(x).replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]))}
+function getQuestion(id){return questions.find(q=>q.id===id)}
+// Accept both the older single-team awards and the new split/partial awards.
+function allocatedTo(p,index){if(!p)return 0;if(Array.isArray(p.allocations))return Number(p.allocations[index]||0);return p.team===index?Number(p.points||0):0}
+function teamScore(index){let sum=Number(state.teams[index].adjust||0);Object.values(state.played).forEach(p=>sum+=allocatedTo(p,index));return sum}
+function renderTeams(){
+ const sb=byId('scorebar');sb.innerHTML='';
+ state.teams.forEach((t,i)=>{
+  const e=document.createElement('article');e.className='team';
+  const name=document.createElement('button');name.className='team-name';name.textContent=t.name+' ✎';name.title='Tap to rename';name.onclick=()=>{const n=prompt('Team name:',t.name);if(n&&n.trim()){state.teams[i].name=n.trim().slice(0,35);save();renderTeams();if(active)renderAwards()}};
+  const score=document.createElement('button');score.className='team-score';score.textContent=teamScore(i);score.title='Tap to edit scores';score.onclick=openScoreEditor;
+  e.append(name,score);sb.appendChild(e);
+ });
+ const slot=byId('teamAddSlot');slot.innerHTML='';
+ if(state.teams.length<4){const add=document.createElement('button');add.className='iconbtn addteam';add.textContent='+ Team';add.onclick=()=>{state.teams.push({name:'Team '+(state.teams.length+1),adjust:0});save();renderTeams()};slot.appendChild(add)}
+}
+function openScoreEditor(){
+ const list=byId('scoreEditList');list.innerHTML='';
+ state.teams.forEach((t,i)=>{
+  const row=document.createElement('label');row.className='score-edit-row';
+  const title=document.createElement('span');title.textContent=t.name;
+  const input=document.createElement('input');input.type='number';input.step='1';input.inputMode='numeric';input.value=String(teamScore(i));input.dataset.team=String(i);input.setAttribute('aria-label','New total for '+t.name);
+  row.append(title,input);list.appendChild(row);
+ });
+ showOverlay(byId('scoresOverlay'));
+}
+byId('scoresBtn').onclick=openScoreEditor;
+byId('closeScores').onclick=()=>hideOverlay(byId('scoresOverlay'));
+byId('cancelScores').onclick=()=>hideOverlay(byId('scoresOverlay'));
+byId('saveScores').onclick=()=>{
+ const values=[...byId('scoreEditList').querySelectorAll('input')].map(x=>Number(x.value));
+ if(values.some(v=>!Number.isSafeInteger(v))){alert('Please enter whole-number scores.');return}
+ // Compare each target against the points already awarded for questions.
+ state.teams.forEach((t,i)=>{let awarded=0;Object.values(state.played).forEach(p=>awarded+=allocatedTo(p,i));t.adjust=values[i]-awarded});
+ save();renderTeams();hideOverlay(byId('scoresOverlay'));
+};
+function renderBoard(){let board=byId('board');board.innerHTML='';categories.forEach(c=>{let box=document.createElement('div');box.className='category';box.textContent=c;board.appendChild(box)});
+points.forEach((n,ri)=>categories.forEach((c,ci)=>{let id=ci+'-'+ri,done=Object.prototype.hasOwnProperty.call(state.played,id);let b=document.createElement('button');b.className='tile'+(done?' used':'');b.textContent=done?'✓':String(n);b.title=c+' · '+n+' points'+(done?' (already played)':'');b.setAttribute('aria-label',c+', '+n+' points'+(done?', played':''));b.onclick=()=>openQuestion(id);board.appendChild(b)}));
+let used=Object.keys(state.played).length;byId('gameStat').innerHTML='<strong>'+used+' / '+questions.length+'</strong> questions played'+(used===questions.length?' · Game complete!':'');}
+let active=null;
+function showOverlay(which){which.classList.add('active')}
+function hideOverlay(which){which.classList.remove('active')}
+function openQuestion(id){
+ active=getQuestion(id);if(!active)return;
+ byId('questionCategory').textContent=categories[active.cat];
+ const value=active.level*(isJoker(active.id)?2:1);
+ byId('questionValue').textContent=active.level+' POINTS'+(isJoker(active.id)?' · WORTH '+value:'');
+ byId('jokerNotice').classList.toggle('display-none',!isJoker(active.id));
+ byId('questionText').textContent=active.q;byId('answerText').textContent=active.a;
+ byId('answerBox').classList.remove('show');byId('revealBtn').textContent='Reveal answer';
+ byId('customAward').classList.add('display-none');
+ renderAwards();showOverlay(byId('quizOverlay'));
+}
+let celebrationTimer=null;
+function hideCelebration(){
+ if(celebrationTimer){clearTimeout(celebrationTimer);celebrationTimer=null}
+ byId('celebrationOverlay').classList.remove('visible','is-joker');
+ byId('celebrationConfetti').replaceChildren();
+}
+function celebrate(allocations,previous){
+ const deltas=allocations.map((v,i)=>v-allocatedTo(previous,i));
+ const newAward=!previous;
+ const gain=allocations.some(v=>v>0);
+ const changed=deltas.some(v=>v!==0);
+ const joker=newAward&&gain&&isJoker(active.id);
+ const message=joker?'JOKER BONUS!':newAward?(gain?'POINTS AWARDED':'QUESTION COMPLETE'):(changed?'SCORES UPDATED':'NO CHANGE');
+ const sub=joker?'DOUBLE POINTS':newAward?(gain?'GREAT ANSWER!':'NO POINTS AWARDED'):'POINTS CORRECTED';
+ byId('celebrationHeading').textContent=message;
+ byId('celebrationKicker').textContent=sub;
+ byId('celebrationSymbol').textContent=joker?'★':gain?'✦':changed?'↗':'✓';
+ const wrap=byId('celebrationTeams');wrap.replaceChildren();
+ state.teams.forEach((team,i)=>{
+  if(!deltas[i] && !(!gain && !changed))return;
+  const card=document.createElement('div');card.className='celebration-team';
+  const name=document.createElement('div');name.className='celebration-team-name';name.textContent=team.name;
+  const value=document.createElement('div');value.className='celebration-team-gain'+(deltas[i]<0?' negative':'');value.textContent=deltas[i]>0?'+'+deltas[i]:String(deltas[i]);
+  const total=document.createElement('div');total.className='celebration-team-total';total.textContent='Total: '+teamScore(i);
+  card.append(name,value,total);wrap.appendChild(card);
+ });
+ byId('celebrationOverlay').classList.toggle('is-joker',joker);
+ if(newAward&&gain&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const confetti=byId('celebrationConfetti'),colors=['#50bda7','#ffd27c','#e89382','#7aaee1','#a3dba1','#b9a5eb'];
+  for(let i=0;i<28;i++){
+   const p=document.createElement('span');p.className='confetti-piece';
+   const angle=(i/28)*Math.PI*2,dist=190+Math.random()*300;
+   p.style.setProperty('--dx',(Math.cos(angle)*dist)+'px');
+   p.style.setProperty('--dy',(Math.sin(angle)*dist*.65+90)+'px');
+   p.style.setProperty('--rotation',((Math.random()-.5)*900)+'deg');
+   p.style.setProperty('--delay',(Math.random()*.16)+'s');
+   p.style.setProperty('--piece-color',colors[i%colors.length]);
+   confetti.appendChild(p);
+  }
+ }
+ byId('celebrationOverlay').classList.add('visible');
+ celebrationTimer=setTimeout(hideCelebration,newAward&&gain?1850:1350);
+}
+byId('celebrationOverlay').addEventListener('click',hideCelebration);
+function record(allocations){
+ if(!active)return;
+ if(!Array.isArray(allocations)||allocations.length!==state.teams.length||allocations.some(v=>!Number.isSafeInteger(v)||v<0)){alert('Please enter valid whole-number points for every team.');return}
+ const previous=state.played[active.id];
+ state.played[active.id]={allocations};save();
+ hideOverlay(byId('quizOverlay'));renderTeams();renderBoard();
+ celebrate(allocations,previous);active=null;
+}
+function openCustomAward(){
+ if(!active)return;
+ const panel=byId('customAward');
+ const visible=panel.classList.contains('display-none');
+ if(!visible){panel.classList.add('display-none');return}
+ const max=active.level*(isJoker(active.id)?2:1),old=state.played[active.id];panel.innerHTML='';
+ const title=document.createElement('h3');title.textContent='Custom points allocation';panel.appendChild(title);
+ const help=document.createElement('p');help.textContent='Distribute points freely, give partial credit or split a question between teams. Standard value: '+max+' points.';panel.appendChild(help);
+ const grid=document.createElement('div');grid.className='custom-award-grid';
+ state.teams.forEach((team,i)=>{
+  const field=document.createElement('label');field.className='custom-field';
+  const name=document.createElement('span');name.textContent=team.name;
+  const input=document.createElement('input');input.type='number';input.min='0';input.step='1';input.inputMode='numeric';input.value=String(allocatedTo(old,i));input.dataset.team=String(i);input.setAttribute('aria-label','Points awarded to '+team.name);
+  field.append(name,input);grid.appendChild(field);
+ });panel.appendChild(grid);
+ const actions=document.createElement('div');actions.className='btnrow';
+ const apply=document.createElement('button');apply.className='btn primary';apply.textContent='Apply points';apply.onclick=()=>{
+  const values=[...grid.querySelectorAll('input')].map(x=>Number(x.value));
+  if(grid.querySelector('input:invalid')){alert('Please enter zero or a positive whole number for each team.');return}
+  record(values);
+ };
+ const cancel=document.createElement('button');cancel.className='btn';cancel.textContent='Cancel';cancel.onclick=()=>panel.classList.add('display-none');
+ actions.append(apply,cancel);panel.appendChild(actions);panel.classList.remove('display-none');
+}
+function renderAwards(){
+ if(!active)return;const bar=byId('awardBar');bar.innerHTML='';
+ const val=active.level*(isJoker(active.id)?2:1);
+ state.teams.forEach((t,i)=>{
+  const b=document.createElement('button');b.className='btn good';b.textContent='✓ '+t.name+' · +'+val;
+  b.onclick=()=>record(state.teams.map((_,j)=>j===i?val:0));bar.appendChild(b)
+ });
+ if(state.teams.length===2){
+  const split=document.createElement('button');split.className='btn split';split.textContent='½ Each · +'+(val/2);split.onclick=()=>record([val/2,val/2]);bar.appendChild(split)
+ }
+ const custom=document.createElement('button');custom.className='btn';custom.textContent='✎ Custom points';custom.onclick=openCustomAward;bar.appendChild(custom);
+ const skip=document.createElement('button');skip.className='btn bad';skip.textContent='No points';skip.onclick=()=>record(state.teams.map(()=>0));bar.appendChild(skip);
+ const previous=state.played[active.id];
+ if(previous){const parts=state.teams.map((t,i)=>({name:t.name,points:allocatedTo(previous,i)})).filter(t=>t.points!==0);byId('previousAward').textContent='Previous award: '+(parts.length?parts.map(t=>t.name+' +'+t.points).join(' · '):'No points')+'. Saving a new allocation replaces it.'}
+ else byId('previousAward').textContent='Awarding points marks this question as played. You can reopen it later to change the allocation.';
+}
+function closeQuestion(){hideOverlay(byId('quizOverlay'));active=null}
+byId('revealBtn').onclick=()=>{let a=byId('answerBox');let shown=a.classList.toggle('show');byId('revealBtn').textContent=shown?'Hide answer':'Reveal answer';};
+byId('backBtn').onclick=closeQuestion;byId('closeQuestion').onclick=closeQuestion;
+byId('resetBtn').onclick=()=>{if(confirm('Reset all scores, teams and played questions? This cannot be undone.')){hideCelebration();state={teams:[{name:'Team 1',adjust:0},{name:'Team 2',adjust:0}],played:{},jokers:randomJokers()};save();closeQuestion();renderTeams();renderBoard()}};
+byId('fullBtn').onclick=()=>{if(document.fullscreenElement&&document.exitFullscreen){document.exitFullscreen()}else if(document.documentElement.requestFullscreen){document.documentElement.requestFullscreen().catch(()=>alert('Fullscreen is not available in this iPad browser. You can still play in landscape orientation.'))}else{alert('This iPad viewer does not support fullscreen. Rotate the iPad into landscape orientation and hide the app toolbar if possible.')}};
+function buildKeys(){let kl=byId('keylist'),pr=byId('printable');kl.innerHTML='';pr.innerHTML='<h1>THE GRAND PRIZE — TEACHER ANSWER KEY</h1><p>On the Move × Arrival | 20–100 points | All 30 questions | 5 hidden double-point jokers</p>';
+categories.forEach((c,ci)=>{let title=document.createElement('h3');title.textContent=(ci+1)+'. '+c;kl.appendChild(title);let ps=document.createElement('section');ps.className='print-section';ps.innerHTML='<h2>'+escapeText(c)+'</h2>';questions.filter(q=>q.cat===ci).forEach(q=>{let e=document.createElement('article');e.className='keycard';e.innerHTML='<h4>'+q.level+' points'+(isJoker(q.id)?' ★ JOKER (double points)':'')+'</h4><p>'+escapeText(q.q)+'</p><p class="keyanswer"><b>Answer:</b> '+escapeText(q.a)+'</p>';kl.appendChild(e);
+let e2=document.createElement('div');e2.className='print-entry';e2.innerHTML='<b>'+q.level+' points'+(isJoker(q.id)?' ★ JOKER':'')+' — '+escapeText(q.q)+'</b><p>'+escapeText(q.a)+'</p>';ps.appendChild(e2)});pr.appendChild(ps)})}
+byId('teacherBtn').onclick=()=>{buildKeys();showOverlay(byId('teacherOverlay'))};byId('closeTeacher').onclick=()=>hideOverlay(byId('teacherOverlay'));byId('printBtn').onclick=()=>window.print();
+for(const el of [byId('teacherOverlay'),byId('quizOverlay'),byId('scoresOverlay')]){el.addEventListener('click',e=>{if(e.target===el){if(el===byId('quizOverlay'))closeQuestion();else hideOverlay(el)}})}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeQuestion();hideOverlay(byId('teacherOverlay'));hideOverlay(byId('scoresOverlay'))}if(active&&e.key===' '&&e.target===document.body){e.preventDefault();byId('revealBtn').click()}});
+save();renderTeams();renderBoard();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+</script>
+</body></html>
